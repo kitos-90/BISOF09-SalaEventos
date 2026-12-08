@@ -9,6 +9,10 @@ public class GestorReservas
     public static List<Reserva> Reservas = new List<Reserva>();
     public static int SiguienteId = 1;
 
+    private const string TipoClienteCorporativo = "CORPORATIVO";
+    private const string TipoClienteEstudiantil = "ESTUDIANTIL";
+    private const string EstadoReservaConfirmada = "CONFIRMADA";
+
     private readonly List<IObservadorDeReservas> observadores = new List<IObservadorDeReservas>();
     private string archivoReservas = "reservas.csv";
     private string archivoComprobantes = "comprobantes";
@@ -22,9 +26,9 @@ public class GestorReservas
     public void CargarDatosIniciales()
     {
         Clientes.Add(new Cliente { Id = 1, Nombre = "Ana Vargas", Tipo = "REGULAR", Correo = "ana@correo.cr" });
-        Clientes.Add(new Cliente { Id = 2, Nombre = "Constructora del Este", Tipo = "CORPORATIVO", Correo = "info@cde.cr" });
-        Clientes.Add(new Cliente { Id = 3, Nombre = "Diego Mora", Tipo = "ESTUDIANTIL", Correo = "diego@correo.cr" });
-        Clientes.Add(new Cliente { Id = 4, Nombre = "Hotel La Colina", Tipo = "CORPORATIVO", Correo = "eventos@lacolina.cr" });
+        Clientes.Add(new Cliente { Id = 2, Nombre = "Constructora del Este", Tipo = TipoClienteCorporativo, Correo = "info@cde.cr" });
+        Clientes.Add(new Cliente { Id = 3, Nombre = "Diego Mora", Tipo = TipoClienteEstudiantil, Correo = "diego@correo.cr" });
+        Clientes.Add(new Cliente { Id = 4, Nombre = "Hotel La Colina", Tipo = TipoClienteCorporativo, Correo = "eventos@lacolina.cr" });
 
         Salas.Add(new Sala { Id = 1, Nombre = "Sala Pequena", Capacidad = 20, TarifaHora = 12000m });
         Salas.Add(new Sala { Id = 2, Nombre = "Sala Mediana", Capacidad = 60, TarifaHora = 28000m });
@@ -83,7 +87,7 @@ public class GestorReservas
         if (horas >= horasParaDescuentoLargo)
         {
             subtotal = subtotal - (subtotal * porcentajeDescuentoLargo);
-            if (cliente.Tipo == "CORPORATIVO")
+            if (cliente.Tipo == TipoClienteCorporativo)      
             {
                 subtotal = subtotal - (subtotal * descuentoCorporativo);
                 if (sala.Capacidad >= 100)
@@ -93,7 +97,7 @@ public class GestorReservas
             }
             else
             {
-                if (cliente.Tipo == "ESTUDIANTIL")
+                if (cliente.Tipo == TipoClienteEstudiantil)
                 {
                     if (fecha.DayOfWeek != DayOfWeek.Saturday && fecha.DayOfWeek != DayOfWeek.Sunday)
                     {
@@ -110,13 +114,13 @@ public class GestorReservas
             if (horas >= horasParaDescuentoMedio)
             {
                 subtotal = subtotal - (subtotal * porcentajeDescuentoMedio);
-                if (cliente.Tipo == "CORPORATIVO")
+                if (cliente.Tipo == TipoClienteCorporativo)
                 {
                     subtotal = subtotal - (subtotal * descuentoCorporativo);
                 }
                 else
                 {
-                    if (cliente.Tipo == "ESTUDIANTIL")
+                    if (cliente.Tipo == TipoClienteEstudiantil)
                     {
                         if (fecha.DayOfWeek != DayOfWeek.Saturday && fecha.DayOfWeek != DayOfWeek.Sunday)
                         {
@@ -130,7 +134,7 @@ public class GestorReservas
             }
             else
             {
-                if (cliente.Tipo == "CORPORATIVO")
+                if (cliente.Tipo == TipoClienteCorporativo)
                 {
                     subtotal = subtotal - (subtotal * descuentoCorporativo);
                 }
@@ -144,7 +148,7 @@ public class GestorReservas
 
         if (conProyector)
         {
-            if (cliente.Tipo == "CORPORATIVO" && horas >= 4)
+            if (cliente.Tipo == TipoClienteCorporativo && horas >= 4)
             {
                 subtotal = subtotal + 0m;
             }
@@ -182,7 +186,7 @@ public class GestorReservas
             Subtotal = Math.Round(subtotal, 2),
             Impuesto = Math.Round(impuesto, 2),
             Total = Math.Round(total, 2),
-            Estado = "CONFIRMADA"
+            Estado = EstadoReservaConfirmada
         };
         SiguienteId = SiguienteId + 1;
         Reservas.Add(reserva);
@@ -301,7 +305,7 @@ public class GestorReservas
         int cantidad = 0;
         for (int i = 0; i < Reservas.Count; i++)
         {
-            if (Reservas[i].Fecha.Date == fecha.Date && Reservas[i].Estado == "CONFIRMADA")
+            if (Reservas[i].Fecha.Date == fecha.Date && Reservas[i].Estado == EstadoReservaConfirmada)
             {
                 totalDia = totalDia + Reservas[i].Total;
                 cantidad = cantidad + 1;
