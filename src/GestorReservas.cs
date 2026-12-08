@@ -76,6 +76,7 @@ public class GestorReservas
         const decimal descuentoCorporativo = 0.12m;
         const decimal descuentoCorporativoSalaGrande = 0.03m;
         const decimal descuentoEstudiantil = 0.20m;
+        const decimal tasaIva = 0.13m;
 
         decimal subtotal = sala.TarifaHora * horas;
 
@@ -164,7 +165,7 @@ public class GestorReservas
             subtotal = subtotal + (subtotal * 0.40m);
         }
 
-        decimal impuesto = subtotal * 0.13m;
+        decimal impuesto = subtotal * tasaIva;
         decimal total = subtotal + impuesto;
 
         // ---- persistencia ----
