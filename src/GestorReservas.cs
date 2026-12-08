@@ -81,6 +81,8 @@ public class GestorReservas
         const decimal descuentoCorporativoSalaGrande = 0.03m;
         const decimal descuentoEstudiantil = 0.20m;
         const decimal tasaIva = 0.13m;
+        const decimal porcentajeRecargoFinDeSemana = 0.25m;
+        const decimal porcentajeRecargoFechaEspecial = 0.40m;
 
         decimal subtotal = sala.TarifaHora * horas;
 
@@ -160,13 +162,13 @@ public class GestorReservas
 
         if (fecha.DayOfWeek == DayOfWeek.Saturday || fecha.DayOfWeek == DayOfWeek.Sunday)
         {
-            subtotal = subtotal + (subtotal * 0.25m);
+            subtotal = subtotal + (subtotal * porcentajeRecargoFinDeSemana);
         }
 
         if ((fecha.Month == 9 && fecha.Day == 15) || (fecha.Month == 12 && fecha.Day == 25) ||
             (fecha.Month == 12 && fecha.Day == 1) || (fecha.Month == 1 && fecha.Day == 1))
         {
-            subtotal = subtotal + (subtotal * 0.40m);
+            subtotal = subtotal + (subtotal * porcentajeRecargoFechaEspecial);
         }
 
         decimal impuesto = subtotal * tasaIva;
