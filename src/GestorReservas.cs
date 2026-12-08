@@ -69,11 +69,16 @@ public class GestorReservas
         }
 
         // ---- calculo del precio ----
+        const int horasParaDescuentoLargo = 8;
+        const decimal porcentajeDescuentoLargo = 0.15m;
+        const int horasParaDescuentoMedio = 4;
+        const decimal porcentajeDescuentoMedio = 0.10m;
+
         decimal subtotal = sala.TarifaHora * horas;
 
-        if (horas >= 8)
+        if (horas >= horasParaDescuentoLargo)
         {
-            subtotal = subtotal - (subtotal * 0.15m);
+            subtotal = subtotal - (subtotal * porcentajeDescuentoLargo);
             if (cliente.Tipo == "CORPORATIVO")
             {
                 subtotal = subtotal - (subtotal * 0.12m);
@@ -98,9 +103,9 @@ public class GestorReservas
         }
         else
         {
-            if (horas >= 4)
+            if (horas >= horasParaDescuentoMedio)
             {
-                subtotal = subtotal - (subtotal * 0.10m);
+                subtotal = subtotal - (subtotal * porcentajeDescuentoMedio);
                 if (cliente.Tipo == "CORPORATIVO")
                 {
                     subtotal = subtotal - (subtotal * 0.12m);
