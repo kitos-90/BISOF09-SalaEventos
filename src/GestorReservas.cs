@@ -9,8 +9,15 @@ public class GestorReservas
     public static List<Reserva> Reservas = new List<Reserva>();
     public static int SiguienteId = 1;
 
+    private readonly List<IObservadorDeReservas> observadores = new List<IObservadorDeReservas>();
     private string archivoReservas = "reservas.csv";
     private string archivoComprobantes = "comprobantes";
+
+    public void Suscribir(IObservadorDeReservas observador)
+    {
+        if (observador == null) { throw new ArgumentNullException(nameof(observador)); }
+        observadores.Add(observador);
+    }
 
     public void CargarDatosIniciales()
     {
@@ -215,6 +222,12 @@ public class GestorReservas
             default: extension = ".txt"; break;
         }
         File.WriteAllText(Path.Combine(archivoComprobantes, "reserva-" + reserva.Id + extension), comprobante);
+
+        IObservadorDeReservas[] observadoresSuscritos = observadores.ToArray();
+        for (int i = 0; i < observadoresSuscritos.Length; i++)
+        {
+            observadoresSuscritos[i].Actualizar(reserva);
+        }
 
         return comprobante;
     }

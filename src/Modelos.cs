@@ -1,5 +1,10 @@
 namespace SalaEventos;
 
+public interface IObservadorDeReservas
+{
+    void Actualizar(Reserva reserva);
+}
+
 // Estas clases solo guardan datos. Toda la lógica vive en GestorReservas.
 public class Cliente
 {

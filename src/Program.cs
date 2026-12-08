@@ -31,6 +31,9 @@ public class Program
         Console.WriteLine(gestor.ReporteDelDia(martes, "TEXTO"));
         Console.WriteLine();
         Console.WriteLine(gestor.EnviarComprobante(1, "TEXTO"));
+
+        gestor.Suscribir(new ObservadorDeReservasConsola());
+        Console.WriteLine(gestor.CrearReserva(1, 1, martes.AddDays(2), 9, 2, false, false, "TEXTO"));
     }
 
     private static DateTime ProximoDiaDeSemana(DayOfWeek dia)
@@ -38,5 +41,13 @@ public class Program
         DateTime f = DateTime.Today.AddDays(1);
         while (f.DayOfWeek != dia) { f = f.AddDays(1); }
         return f;
+    }
+
+    private sealed class ObservadorDeReservasConsola : IObservadorDeReservas
+    {
+        public void Actualizar(Reserva reserva)
+        {
+            Console.WriteLine("Notificacion: reserva confirmada #" + reserva.Id);
+        }
     }
 }
